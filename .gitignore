@@ -6,3 +6,6 @@ __pycache__/
 reports/
 allure-results/
 playwright-report/
+
+# 私有内容：周计划、日志、求职策略，只在本地保留
+local/
