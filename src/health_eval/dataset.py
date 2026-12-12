@@ -10,10 +10,10 @@ def load_dataset(dataset_name: str| Path) -> list[dict]:
         dataset_name (str | Path): The name or path of the dataset to load.
 
     Returns:
-        list[str]: A list of strings representing the dataset entries.
+        list[dict]: A list of strings representing the dataset entries.
     """
-    DATASET_DIR = Path(dataset_name)
-    text = DATASET_DIR.read_text(encoding="utf-8")
+    path = Path(dataset_name)
+    text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
     datasets = []
     for line in lines:
@@ -42,7 +42,7 @@ def count_by_category(dataset: list[dict]) -> dict[str,int]:
 
 def average_question_length(datasets:list[dict]) -> float:
     """
-    Caculate the length of the average question 
+    Calculate the length of the average question 
 
     Args:
         dataset(list[dict]): A list of dictionaries representing the dataset entries.
