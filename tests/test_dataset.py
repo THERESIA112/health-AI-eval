@@ -28,3 +28,7 @@ def test_load_dataset_invalid_json(tmp_path:Path):
     file_path.write_text(content,encoding="utf-8")
     with pytest.raises(DatasetError, match="第 2 行"):
         dataset = load_dataset(file_path)
+
+def test_file_not_found():
+    with pytest.raises(FileNotFoundError):
+        dataset = load_dataset(Path("tests") / Path("notfound.py"))
