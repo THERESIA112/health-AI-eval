@@ -1,6 +1,8 @@
 from pathlib import Path
 import json
 
+class DatasetError(ValueError):
+    """数据集格式或内容非法。"""
 
 def load_dataset(dataset_name: str| Path) -> list[dict]:
     """
@@ -15,12 +17,18 @@ def load_dataset(dataset_name: str| Path) -> list[dict]:
     path = Path(dataset_name)
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
-    datasets = []
-    for line in lines:
+    datasets = []       
+    for num,line in enumerate(lines, start=1):
         if not line.strip():
             continue
-        dataset = json.loads(line)
+        try:
+            dataset = json.loads(line)
+        except json.JSONDecodeError as e1:
+            raise DatasetError(f"{path.name} 第 {num} 行解析失败: {line.strip()[:60]}")
         datasets.append(dataset)
+    if not datasets:
+        raise DatasetError(f"{path.name} 没有可用数据")
+    
     return datasets
 
 def count_by_category(dataset: list[dict]) -> dict[str,int]:
@@ -58,4 +66,4 @@ def average_question_length(datasets:list[dict]) -> float:
             length += len(data.get("question",""))
     length = length / len(datasets)
     return length
-        
+            
